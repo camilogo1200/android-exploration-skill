@@ -1,11 +1,76 @@
 # Android Exploration
 
-Use this Codex skill to explore an Android screen or feature, document its architecture, and prepare a backlog when requested. It can also generate and verify a portable Kotlin and Jetpack Compose project.
+A Codex skill for Android developers and product teams deciding what a screen should do, which business rules it must uphold, and how to test it. Bring an existing app, a specification, or an empty folder. You can also ask for a runnable Kotlin and Jetpack Compose starting point.
 
-## Installation
+[Download the skill](https://github.com/camilogo1200/android-exploration-skill/raw/refs/heads/main/dist/android-exploration.zip) · [Install and try it](#install-and-try-it) · [Walk through a library checkout](#a-library-checkout-from-request-to-backlog) · [Build a Compose app](#build-a-compose-app)
 
-1. [Download the skill ZIP](https://github.com/camilogo1200/android-exploration-skill/raw/refs/heads/main/dist/android-exploration.zip).
-2. Extract the `android-exploration` folder into your Codex skills directory. The default entry point is `~/.codex/skills/android-exploration/SKILL.md`. If you set `CODEX_HOME`, use its `skills` subdirectory.
-3. Invoke `$android-exploration` in a Codex chat. For example, “Create a minimal Android app with a blank Compose screen. Use English for the default app resources and verify the launcher label in the debug APK.”
+![A green Android robot studies branching routes on a layered paper map that unfolds into a phone.](android-exploration-hero.webp)
 
-The [skill entry point](android-exploration/SKILL.md) describes the exploration and setup workflows. The [portable Compose guide](android-exploration/references/portable-compose-bootstrap.md) covers version selection, Maven metadata checks, and build and launch verification on Windows and macOS.
+## Install and try it
+
+1. Download the ZIP above and extract its `android-exploration` folder into your Codex skills directory. The default entry point is `~/.codex/skills/android-exploration/SKILL.md`. If you set `CODEX_HOME`, place the folder in its `skills` subdirectory.
+2. Open a Codex chat in your Android project or the folder where the new app will live. Try this prompt.
+
+```text
+$android-exploration Explore checking out a library copy from its detail screen.
+Trace what already exists. Describe what the librarian sees if another
+librarian checks out the same copy first. Let me review the scope.
+```
+
+### Choose the scope
+
+| Ask about | What the skill follows |
+| --- | --- |
+| **One screen or component** | The people using it, its content, the requested states and actions, and what its host supplies. A request about an empty state can stay that small. |
+| **A feature** | One outcome from its trigger through success and meaningful exceptions. Existing architecture and data contracts show where the work belongs. |
+| **A new app** | The audience, problem, constraints and first useful outcome. You can choose an initial slice or a full first release. |
+| **Project setup** | An explicit build request creates and verifies a Compose scaffold. Ask for a minimal app or name the capabilities you want in an expanded foundation. |
+
+## A library checkout from request to backlog
+
+Two librarians open the detail page for the same physical copy. Both screens say *Available*. The first librarian checks it out. What should the second librarian see when they tap **Check out**?
+
+**Start with the running app.** The skill finds the actual application module and follows the existing detail screen through its ViewModel, use case and repository. It identifies the production data source and runs the smallest relevant build and tests using the project's wrapper. This establishes which behavior already works and which tests still need to be written. [Codebase inspection guide](android-exploration/references/codebase-inspection.md)
+
+**Agree on the rule.** Suppose the team decides that a copy can have one active loan and the server settles simultaneous requests. The second librarian should see that the copy is on loan, and the original loan must survive. Whether checkout can succeed offline is a separate product decision. These examples give the repository contract concrete success and conflict outcomes. [Domain and repository guide](android-exploration/references/domain-and-repositories.md)
+
+**Put the decision where the team will use it.**
+
+| Deliverable | What goes into it for this example |
+| --- | --- |
+| `docs/business/check-out-copy.md` | The librarian's steps, the confirmation, the competing checkout and the agreed recovery. Each in-scope feature gets its own business flow. |
+| `docs/business/architecture.md` | A logical diagram shows the responsibilities of UI, domain and data. A separate component diagram locates the detail screen, checkout rule and repository adapter. The document records the baseline results, the authority for the write and open decisions. |
+| `docs/technical/backlog.md` | Once you explicitly choose to proceed at the scope review, a vertical story connects the tap, the loan rule, the persisted result and the feedback. Its test plan covers both a successful checkout and the competing request. |
+
+If the slice creates or changes local relational storage, the skill checks keys, relationships and functional dependencies through third normal form before proposing Room entities, constraints and migrations. A remote-only checkout can use the server contract directly. [Relational modeling guide](android-exploration/references/relational-modeling.md)
+
+The scope review is a decision point. Request revisions or ask for the technical backlog. Each resulting story has observable acceptance criteria, dependencies and a proposed first failing test. For the competing checkout, a domain test can verify the conflict outcome, a repository integration test can exercise competing writes at the chosen authority, and a UI test can verify the message the librarian sees. [Review and backlog workflow](android-exploration/references/iteration-handoff.md)
+
+## Build a Compose app
+
+```text
+$android-exploration Create a minimal Kotlin and Compose app in this folder.
+Show a blank white screen, build the debug APK, and verify the launcher label.
+If a test device is available, install the APK and check the screen.
+```
+
+The minimal profile supplies a Gradle wrapper, an application module, a launcher activity and a full-size Compose surface. Generated apps default to **English**. To choose another default, say, for example, “Use Spanish as the app language.” The skill checks the packaged launcher label and app-owned text against that choice.
+
+For an existing project, the skill compares following its conventions with a bounded change for the feature. For a new layered app, a small project can keep UI, domain and data in one module. A larger project can place independently testable capabilities in separate modules. [Android architecture guide](android-exploration/references/android-architecture-options.md)
+
+### What an expanded foundation adds
+
+| Capability you can request | Why it belongs |
+| --- | --- |
+| Material 3, Activity Compose, layout, animation and Navigation 3 | Give screens a common theme and a host for navigation and back-stack restoration. The app can start with one empty destination. |
+| Lifecycle, ViewModel, coroutines and Flow | Expose screen state and collect it while the UI is active. Injected dispatchers make asynchronous transitions testable. |
+| Hilt and KSP | Connect domain contracts to Android adapters and verify the generated dependency graph at build time. Core rules remain testable with fakes. |
+| Retrofit, OkHttp and kotlinx.serialization | Define how remote responses become typed data. A converter can be tested with a sample response before a service endpoint exists. |
+| Room, DataStore, Paging and WorkManager | Support structured records, small preferences, incremental lists and scheduled work respectively. The setup can supply dependencies without inventing a table, a feed or a background job. |
+| AndroidX Core and AppCompat, JUnit 5 and MockK | Integrate the app with Android host APIs and test seams such as repositories and converters on the JVM. |
+
+### What verification tells you
+
+The bootstrap guide resolves compatible versions from the artifact repositories, checks the Gradle graphs and compiler classpaths, and records the JDK, SDK and results. It covers wrappers for Windows and macOS, executable permissions for `gradlew`, and choosing an emulator image for the host CPU. [Portable Compose guide](android-exploration/references/portable-compose-bootstrap.md)
+
+A reference run on **Windows 11 x86_64** built an expanded app with JDK 21. Three JUnit tests passed, and an Android 17 x86_64 emulator launched the app in both light and dark themes. A separate build from the extracted source ZIP passed with Git Bash. Native macOS and ARM64 execution remain untested in that run. The install ZIP linked above contains the skill itself.
