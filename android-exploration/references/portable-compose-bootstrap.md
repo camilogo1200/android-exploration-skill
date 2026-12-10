@@ -6,6 +6,12 @@ When project setup is requested, work in the Android application root. In a fold
 
 For a layered foundation, keep a small app in one module. Make the requested package paths survive checkout or extraction. Typical paths are `ui/{screens,components,navigation,theme}`, `domain/{model,usecase,repository}`, `data/{repository,source/local,source/remote,mapper}` and `di`. Use empty directory markers where a requested package has no implementation. Connect the theme, navigation host, lifecycle-aware Flow collection, ViewModel and DI graph to the launcher. A settings adapter or converter makes a useful integration seam. Add Room and its KSP compiler, WorkManager and Paging when requested. Their presence does not require inventing a table, scheduling work, or creating an endpoint and list. Exercise a real seam in a JUnit Jupiter test with MockK when that is the selected test stack.
 
+## Apply and verify the app language
+
+Put the chosen default language in the app's unqualified `res/values/` resources. Reference those strings from the manifest and Compose UI, including content descriptions. Keep any requested translations in locale-qualified resource directories so Android can fall back to the default. If the project generates a locale configuration, set `unqualifiedResLocale` to match the default resources.
+
+Before delivery, check app-owned copy for hardcoded text in another language. Inspect the effective launcher label and default string values in the built variant with APK Analyzer or AAPT2. For a blank screen, the launcher label is enough to check. Report the chosen language and the evidence, including when only a source check was possible.
+
 ## Resolve a compatible set
 
 1. Select a JDK 21 distribution for the host CPU. Align the Gradle daemon, Java compilation and Kotlin toolchain with the requested major. A portable daemon criterion (`toolchainVersion=21`) and `jvmToolchain(21)` let different machines use different JDK installations. Configure the local JDK discovery or `JAVA_HOME` and Android Studio's Gradle JDK as needed. Set the local SDK through Studio, `ANDROID_HOME` or an ignored `local.properties`. Keep machine paths, signing keys and credentials outside shared configuration.

@@ -17,6 +17,8 @@ Read the available context first. When the outcome is unclear, ask who needs to 
 | Feature | Follow one user outcome from its trigger through success, alternatives and material exceptions. Identify which rules, data and layer contracts must change to achieve that result. Stop at the observable outcome. |
 | New app | Establish users, problem, constraints and first useful outcome. Follow the user's choice of a full first release or an iterative first slice. When that choice is open and matters, ask which they prefer. |
 
+Use English as the default language for every app this skill generates unless the user explicitly requests another app language. Apply the choice to the launcher label, user-facing text and accessibility labels, and carry it through implementation and verification. The language of the conversation does not change the app default.
+
 Keep the iteration boundary adjustable. Fill in implications inside it, such as what happens when two users try to claim the same item. Explain the impact and ask one focused question when business policy could lead to different outcomes. Record a reversible assumption when it permits useful progress. Offer adjacent capabilities separately and add them when the user includes them. During discovery, present one meaningful decision at a time and continue the independent analysis while waiting for an answer.
 
 ## 2. Examine and baseline the existing project
