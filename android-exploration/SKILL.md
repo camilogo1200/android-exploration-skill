@@ -1,21 +1,29 @@
 ---
 name: android-exploration
-description: Explore an Android screen, feature, or application before development. Document its architecture and business flows for scope review, then create a backlog of testable vertical user stories when the user chooses to proceed. Generate a portable Compose baseline when Android project setup is requested.
+description: Explore an Android app, feature, or screen from its business context. In an empty folder, ask for the app name and delegate Compose setup while discovery continues. Document the agreed scope before offering a technical backlog.
 ---
 
 # Android exploration
 
-Run a business-analysis wizard for the current iteration. Its deliverable is a set of project documents that another person can use to design, estimate and implement the agreed work. Use the conversation, a specification, or the documentation in a supplied folder. Carry confirmed decisions forward and distinguish observed facts, proposals and unanswered questions. Exploration alone authorizes the documentation and relevant existing baseline checks. Scaffolding and feature implementation belong to a separately requested build step.
+Use the conversation and supplied project materials to discover what the user wants to achieve. Carry confirmed decisions forward and distinguish observed facts, proposals and unanswered questions. The empty-folder flow below starts a runnable base. Product feature implementation requires a separate request.
 
-## 1. Establish the business outcome and the target
+## 1. Open the project and start discovery
 
-Read the available context first. When the outcome is unclear, ask who needs to do what and what visible result would give that action value. Find the Android application root. Distinguish an empty or documentation-only folder, a scaffold, an implemented app, and a new Android client inside a larger product. A Gradle wrapper or folder name alone gives too little evidence. If multiple apps fit, identify the plausible targets and ask which one the user means. If the root is unavailable, draft the brief in the conversation and ask for the destination before writing project documents.
+Inspect the selected folder and supplied brief first, including hidden entries and nested Android modules. An empty target contains no project material beyond incidental version-control or OS metadata. Treat a folder with specifications, another product, a scaffold or an implemented app as existing work. If several Android roots fit, ask which one the user means. If the root is unavailable, continue discovery in chat until the user supplies the destination.
+
+**Empty folder — name, then setup.** Ask only **“What would you like to name the application?”** For the usual invocation, explain that submitting the name starts the Compose base in a child folder of that name. For an explicit planning-only or read-only request, describe the folder as proposed and proceed directly to discovery after naming. Wait for the user's reply before creating files or launching a setup agent. An app name explicitly supplied in the invocation counts as the answer. Keep its display spelling and spaces. Resolve the folder as one portable child of the selected directory. If the name would escape the parent, is invalid on a supported host, or collides with existing work, settle the folder name before writing.
+
+Once the name is submitted for setup, delegate creation of the folder and the [portable Compose baseline](references/portable-compose-bootstrap.md) to **one sub-agent**. Give it the resolved destination, app name, chosen language and any explicit setup constraints. Assign it the scaffold, build and applicable runtime checks. Ask it to return the project path, APK path, checks actually run and any blocker. The main agent owns the conversation and discovery documents. In the same turn, tell the user in chat where setup has started and begin business discovery unless they requested setup only. Continue the interview while the worker runs. Collect its results before closing the setup milestone. If delegation is unavailable, say so, continue the interview and complete the same setup locally.
+
+**Existing project.** Use its application root and supplied context. Go directly to business discovery. If the folder contains only specifications or other work, use the brief to identify the intended Android target. When there is no owning app root, agree on the document destination before writing.
+
+**Business context, then scope.** Start with **“Who is this for, what problem are they facing today, and what outcome would make a difference?”** Give the user room to explain. Reflect the goal in their terms and clarify a material gap if needed. Once the outcome is understood, ask **“For this iteration, would you like to explore the whole application, one feature, or one screen?”** A whole-app choice may cover a new product or an existing one. A feature or screen can be the first slice of a new app. Reuse answers already given. A request expressly limited to project setup ends with its verification results.
 
 | Requested scope | How far to explore in this iteration |
 | --- | --- |
-| Component or named screens | Describe the audience, content, requested states, actions and host contracts. If the request specifies one state, stay with it. A purely visual change can reuse existing data and architecture. |
-| Feature | Follow one user outcome from its trigger through success, alternatives and material exceptions. Identify which rules, data and layer contracts must change to achieve that result. Stop at the observable outcome. |
-| New app | Establish users, problem, constraints and first useful outcome. Follow the user's choice of a full first release or an iterative first slice. When that choice is open and matters, ask which they prefer. |
+| Whole application | Establish users, problem, constraints and first useful outcome. Agree on the release boundary or an initial slice. |
+| One feature | Follow one user outcome from its trigger through success, alternatives and material exceptions. Identify the rules, data and layer contracts it needs. |
+| One screen | Describe its audience, content, requested states, actions, components and host contracts. If the request specifies one state, stay with it. |
 
 Use English as the default language for every app this skill generates unless the user explicitly requests another app language. Apply the choice to the launcher label, user-facing text and accessibility labels, and carry it through implementation and verification. The language of the conversation does not change the app default.
 
@@ -25,7 +33,7 @@ Keep the iteration boundary adjustable. Fill in implications inside it, such as 
 
 Follow the [codebase inspection guide](references/codebase-inspection.md). For an existing feature, trace a comparable path from the entry point through UI state and business behavior to data access, then back to the user. Identify actual production bindings, active libraries, compatible build tooling and relevant tests. Cite paths and symbols. Scale the inspection to the deliverable.
 
-Run the smallest applicable existing build and test checks before proposing changes, using the project's wrapper and real module/variant tasks. Honor a read-only or analysis-without-execution request. Record commands, results, failures and missing prerequisites separately in the architecture document. For an empty folder, record the absence of an executable baseline and plan the [blank-screen bootstrap milestone](references/android-architecture-options.md#establish-the-toolchain-and-baseline). When project setup is requested, follow the [portable Compose bootstrap](references/portable-compose-bootstrap.md) for the requested profile. A setup-only request ends with its verification results.
+Run the smallest applicable existing build and test checks before proposing changes, using the project's wrapper and real module/variant tasks. Honor a read-only or analysis-without-execution request. For a newly named project, use the setup agent's evidence for the [blank-screen bootstrap milestone](references/android-architecture-options.md#establish-the-toolchain-and-baseline). Record commands, results, failures and missing prerequisites separately in the architecture document when discovery is in scope.
 
 ## 3. Model the business before selecting the technology
 

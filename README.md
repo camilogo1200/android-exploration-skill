@@ -1,6 +1,6 @@
 # Android Exploration
 
-A Codex skill for Android developers and product teams deciding what a screen should do, which business rules it must uphold, and how to test it. Bring an existing app, a specification, or an empty folder. You can also ask for a runnable Kotlin and Jetpack Compose starting point.
+A Codex skill for Android developers and product teams deciding what to build and how to test it. Bring an existing app or a specification. In an empty folder, the skill asks for the app's name and starts a runnable Compose project while you discuss the business problem.
 
 [Download the skill](https://github.com/camilogo1200/android-exploration-skill/raw/refs/heads/main/dist/android-exploration.zip) · [Install and try it](#install-and-try-it) · [Walk through a library checkout](#a-library-checkout-from-request-to-backlog) · [Build a Compose app](#build-a-compose-app)
 
@@ -9,7 +9,7 @@ A Codex skill for Android developers and product teams deciding what a screen sh
 ## Install and try it
 
 1. Download the ZIP above and extract its `android-exploration` folder into your Codex skills directory. The default entry point is `~/.codex/skills/android-exploration/SKILL.md`. If you set `CODEX_HOME`, place the folder in its `skills` subdirectory.
-2. Open a Codex chat in your Android project or the folder where the new app will live. Try this prompt.
+2. For a new app, open an empty folder in Codex and enter `$android-exploration`. For an existing project, open its root and describe what you want to explore.
 
 ```text
 $android-exploration Explore checking out a library copy from its detail screen.
@@ -17,14 +17,17 @@ Trace what already exists. Describe what the librarian sees if another
 librarian checks out the same copy first. Let me review the scope.
 ```
 
-### Choose the scope
+### What happens when you start
+
+1. **Name the app in an empty folder.** The first question is “What would you like to name the application?” If you enter `Field Notes`, a setup sub-agent creates the base project in `Field Notes/`. A name supplied in the opening request is enough to begin. For an existing app, the skill uses its project root and skips the naming step.
+2. **Describe the business context.** The main agent tells you where setup is running and asks who needs the app, what problem they face today and what success looks like. You can discuss that outcome while Gradle runs. An explicit planning-only request keeps setup on paper.
+3. **Choose this iteration's scope.** Once the goal is clear, choose the whole application, one feature, or one screen. A new project can begin with a single screen. If you already supplied the goal or scope, the skill carries that answer forward.
 
 | Ask about | What the skill follows |
 | --- | --- |
-| **One screen or component** | The people using it, its content, the requested states and actions, and what its host supplies. A request about an empty state can stay that small. |
-| **A feature** | One outcome from its trigger through success and meaningful exceptions. Existing architecture and data contracts show where the work belongs. |
-| **A new app** | The audience, problem, constraints and first useful outcome. You can choose an initial slice or a full first release. |
-| **Project setup** | An explicit build request creates and verifies a Compose scaffold. Ask for a minimal app or name the capabilities you want in an expanded foundation. |
+| **Whole application** | The audience, problem, constraints and first useful outcome, with an agreed release boundary. |
+| **One feature** | One outcome from its trigger through success and meaningful exceptions. Existing architecture and data contracts show where the work belongs. |
+| **One screen** | The people using it, its content, the requested states and actions, and what its host supplies. A request about an empty state can stay that small. |
 
 ## A library checkout from request to backlog
 

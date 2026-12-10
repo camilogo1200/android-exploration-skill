@@ -6,7 +6,8 @@ Start with a read-only inventory of the selected directory. Use `rg --files`, th
 
 | Evidence | Initial interpretation | Next check |
 | --- | --- | --- |
-| Empty folder, design files or specifications | No Android implementation observed in the inspected scope | Ask about an existing code location only if the user's brief implies one. Otherwise explore the new client using product constraints. |
+| Empty folder | New workspace | Follow the [name-first opening](../SKILL.md#1-open-the-project-and-start-discovery) before creating the project. |
+| Design files or specifications | Product material exists, with no Android implementation observed | Read the brief and reuse its business context. Ask about an existing code location if the brief implies one. |
 | Android build configuration, default launcher and template content | Scaffold or early implementation | Check for meaningful behavior, feature code, real integrations and tests. Record configuration separately from architecture decisions. |
 | Application module, registered entry point and reachable product behavior | Implemented Android app | Follow the relevant feature and identify its boundaries, dependencies and conventions. |
 | Library module, sample app, multiple app modules, flavors or cross-platform host | Possible supporting module, demonstration target or multiple products | Resolve the target from the brief, settings, manifest and entry points. Distinguish a sample from the shipped app. Clarify when the choice changes the work. |

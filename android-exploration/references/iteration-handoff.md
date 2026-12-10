@@ -49,7 +49,7 @@ flowchart TB
 
 Solid arrows show the contract or component a caller uses. Dashed arrows point from implementation to interface. At runtime the injected repository claims the copy through the DAO and returns the outcome to the screen through the use case.
 
-Document the observed baseline, contracts, persistence and decisions at the depth the slice needs. Include source evidence and actual build/test results. For a greenfield app, describe the planned white-screen milestone. Define domain models, allowed transitions, interface ownership and error handling. For relational storage, include the 3NF reasoning, keys, constraints, DAO contracts, transactions and migration implications. Identify module boundaries, dependency injection, UI state, navigation and test seams as applicable. Reconcile component names and arrows with the written architecture.
+Document the observed baseline, contracts, persistence and decisions at the depth the slice needs. Include source evidence and actual build/test results. For a greenfield app, record the white-screen milestone's actual status and the setup worker's evidence when available. Define domain models, allowed transitions, interface ownership and error handling. For relational storage, include the 3NF reasoning, keys, constraints, DAO contracts, transactions and migration implications. Identify module boundaries, dependency injection, UI state, navigation and test seams as applicable. Reconcile component names and arrows with the written architecture.
 
 ### One business-language file per feature
 
