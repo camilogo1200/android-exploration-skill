@@ -39,7 +39,7 @@ Two librarians open the detail page for the same physical copy. Both screens say
 | Deliverable | What goes into it for this example |
 | --- | --- |
 | `docs/business/check-out-copy.md` | The librarian's steps, the confirmation, the competing checkout and the agreed recovery. Each in-scope feature gets its own business flow. |
-| `docs/business/architecture.md` | A logical diagram shows the responsibilities of UI, domain and data. A separate component diagram locates the detail screen, checkout rule and repository adapter. The document records the baseline results, the authority for the write and open decisions. |
+| `docs/business/architecture.md` | The logical view follows the librarian checking out a copy for a reader. An available copy gets a new loan. An already-loaned copy keeps its existing loan. The component view shows how the checkout ViewModel calls the domain use case and how the data adapter implements the loan repository contract. The document also records baseline results, who controls the write and open decisions. |
 | `docs/technical/backlog.md` | Once you explicitly choose to proceed at the scope review, a vertical story connects the tap, the loan rule, the persisted result and the feedback. Its test plan covers both a successful checkout and the competing request. |
 
 If the slice creates or changes local relational storage, the skill checks keys, relationships and functional dependencies through third normal form before proposing Room entities, constraints and migrations. A remote-only checkout can use the server contract directly. [Relational modeling guide](android-exploration/references/relational-modeling.md)
@@ -70,6 +70,8 @@ For an existing project, the skill compares following its conventions with a bou
 | AndroidX Core and AppCompat, JUnit 5 and MockK | Integrate the app with Android host APIs and test seams such as repositories and converters on the JVM. |
 
 ### What verification tells you
+
+The expanded foundation keeps dependency aliases and version pins in one TOML catalog so an upgrade can be reviewed in one place. The Compose Bill of Materials (BOM) aligns the Compose libraries it manages, including Foundation and Material 3. Kotlin, Navigation 3 and Room have separate version pins and compatibility checks.
 
 The bootstrap guide resolves compatible versions from the artifact repositories, checks the Gradle graphs and compiler classpaths, and records the JDK, SDK and results. It covers wrappers for Windows and macOS, executable permissions for `gradlew`, and choosing an emulator image for the host CPU. [Portable Compose guide](android-exploration/references/portable-compose-bootstrap.md)
 
