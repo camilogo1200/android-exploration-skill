@@ -1,0 +1,4 @@
+# Keep packaged source bytes identical across checkouts.
+android-exploration/** -text
+*.zip binary
+README.md text eol=lf

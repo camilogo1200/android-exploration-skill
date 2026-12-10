@@ -1,0 +1,32 @@
+# Describe the core and its contracts first
+
+## Discover the domain in business language
+
+Begin with a concrete interaction in this iteration. Identify the actor, intent, prerequisites and observable outcome. Walk it twice, once when it succeeds and once when a rule prevents it. From those examples, identify entities with lasting identity, value objects defined by their values, relationships and cardinalities, and business facts that can change over time. Record who is entitled to change each fact. Give the glossary the names the people doing the work actually use.
+
+For each use case, write its business verb, inputs, preconditions, invariants, allowed transitions, success result, alternative outcomes and exceptions. Describe atomicity or concurrency when overlapping actions can violate a rule. For an ambiguous condition, name the choice and its effect on acceptance. Example: if a transfer needs recipient consent, “pending” is a business state with two actors. If a transfer is immediate, that state would misrepresent the process.
+
+## Put the interfaces in the order their callers need them
+
+The core consists of plain Kotlin domain entities, value objects, domain outcomes, use-case contracts and implementations, and repository interfaces. Keep business policy in domain use cases, supported by entity or value-object invariants. Domain types can express a decision without access to Android, UI strings, a database, Retrofit or the dependency injection container. Cross-layer communication uses explicit behavioral interfaces. Domain values crossing a boundary are concrete plain Kotlin values.
+
+| Boundary | Contract owner and consumer | What to specify before the concrete class |
+| --- | --- | --- |
+| UI to domain | Domain declares a use-case interface such as `AssignTask`. Its domain implementation receives the repository contracts it needs. A ViewModel calls the use-case interface. | Input IDs or value objects, result, observable policy failures and whether this is a one-shot action or an observation. The ViewModel maps these to UI state. |
+| Domain to data | Domain declares `TaskRepository`. Data supplies `DefaultTaskRepository`. The use case can run against an in-memory fake. | Domain-shaped reads and commands, expected consistency, result meanings, authority, ordering, and how conflicts or failed writes are surfaced. |
+| Repository to sources | Within data, define the local and remote source interfaces needed for the operation. Concrete adapters use Room/DAOs, a file, platform component, Retrofit service or third-party SDK. | Source-specific operations, models, mapping, technical errors and test doubles. Keep data-source selection behind the repository. |
+| Data to a platform service | A framework-independent consumer owns a narrow interface, such as a trace-message provider. An Android adapter implements it and Hilt wires it at the application boundary. | Values the consumer needs, lifetime, default behavior and how a test substitutes a fake. |
+
+Describe interfaces first in the architecture document. For each, record the operation, input and output types, invariants, failures, threading/cancellation expectations and a decisive test example. Use `suspend` for one completed asynchronous operation and `Flow<T>` for observations with multiple values over time. Plain synchronous pure rules can remain synchronous. Domain may use the agreed Kotlin coroutines API for asynchronous contracts. Keep compiler plugins and framework-specific data annotations in their owning adapters.
+
+A compact contract sketch makes the approach reviewable before coding. For a task feature, the UI might observe `ObserveTask(id) → Flow<Task>` and call `AssignTask(command) → AssignmentOutcome`. The domain might require `TaskRepository.observe(id)` and `TaskRepository.assignIfRevisionMatches(id, owner, revision)`. The data implementation maps the relevant source's reply to `Saved`, `Conflict` or `Unavailable`. Document what a missing task means in observation and whether the write result confirms durable storage. A reviewer can now change the local/remote storage decision while preserving the caller's expectations.
+
+The compile-time dependencies point inward: UI depends on domain contracts, data depends on domain contracts, and the app composition root selects implementations. At runtime a call travels from the ViewModel to the use case, through the repository facade to a local or remote source, then returns a domain outcome or an observed value. Supply concrete dependencies through constructors. Ordinary values and private helpers do not need wrapper interfaces.
+
+## Let the repository own source selection
+
+In `data/repository`, describe the facade as a policy per operation. Under `data/source/local` and `data/source/remote`, describe only the adapters that the agreed slice uses. Local can mean relational storage, a file or a device component. Remote can mean a first-party service or a third-party API. When both participate, document the read source of truth, freshness, write authority, sequencing, failure behavior and visible outcome on retry. Make offline writes, reconciliation and destructive conflict policies explicit business decisions. A feature with a single source can keep the same public contract.
+
+Keep DAO rows and Room annotations in local data, wire DTOs and serialization annotations in remote data, and Retrofit/OkHttp exceptions inside the adapter. Specify the mappers into and out of domain values and the translation of infrastructure failures into meaningful results. Propagate coroutine cancellation as cancellation. Domain policy decides whether a user is eligible to act. A repository transaction or server-side precondition enforces the decision against concurrent changes.
+
+**Example contract.** In a sample immediate-transfer workflow, `AssignTask` takes a task ID, actor ID and new owner ID. It checks the applicable authorization and eligibility rules, then calls a domain repository command with an expected revision. A stale revision produces a conflict and preserves the confirmed owner. For remote-authoritative writes, document the response or refresh that establishes the saved owner before the UI claims success. Test the rule with a fake repository, then test the concrete repository with controlled sources. This example supplies a modeling technique. Confirm the actual authority and transfer rules for the user's product.
